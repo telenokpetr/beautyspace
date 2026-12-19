@@ -24,7 +24,7 @@
 - **Файлы:** `/Volume1/gatus/compose.yaml`, `/Volume1/gatus/config/config.yaml`, БД `/Volume1/gatus/data/gatus.db` (SQLite). Локальные копии: `infra/gatus/compose.yaml`, `infra/gatus/config.yaml`.
 - **13 проверок** каждые 2 минуты: 4 BeautySpace-хоста (Пространство, Витрина, Мероприятия, Кабинет — `/admin`), Jellyfin `/health`, Seerr `/api/v1/settings/public`, Radarr `/ping`, Prowlarr `/ping`, qBittorrent `/`, Maintainerr `/` (ожидается 401), Immich `/api/server/ping`, Dockhand `/api/health`, Homepage `/`.
 - Все 13 — success (проверено `GET /api/v1/endpoints/statuses`: 13 из 13). Для BeautySpace проверка идёт на `http://192.168.1.111:18080` с заголовком `Host: <домен>` (LAN-Caddy); так обходится fake-IP/OpenWrt-сертификат роутера. Она проверяет приложение и NAS-прокси, но не публичный TLS-путь Windows Caddy. Публичный HTTPS вручную проверен с Windows/WSL: все 4 домена 200, сертификаты Let's Encrypt.
-- Настройки алертов Gatus (email/ntfy) пока не заданы — это только дашборд/история проверок. Для уведомлений о падении можно добавить позже.
+- Настройки алертов Gatus (email/ntfy) пока не заданы — это только дашборд/история проверок. Для уведомлений о падении можно добавить позже. С 19.12.2026 Gatus-алерты и healthcheck подключены — см. docs/26.
 - Gatus добавлен ссылкой «Мониторинг доступности» в группу «Система» Homepage.
 
 ## noindex для BeautySpace
@@ -34,7 +34,7 @@
 ## Maintainerr — уведомления ntfy
 
 - Создан агент **ntfy** (id 1, name «ntfy — предупреждение об удалении»), `enabled: true`, `types: [8]` — **Media About To Be Handled**, `aboutScale: 3` — предупреждать за 3 дня до удаления. Агент подключён к правилу id 1 («Не просмотрено — удаление через 7 дней»): `POST /api/notifications/configuration/connect` → 201; в `/api/rules` у правила notifications с id 1.
-- Транспорт: публичный `https://ntfy.sh`, topic (секрет) — `elena-prekrasnaya-delete-a9c01ca52172b31b`. **Ссылка для подписки:** https://ntfy.sh/elena-prekrasnaya-delete-a9c01ca52172b31b (открыть в браузере или добавить в приложение ntfy). Тема сохранена в `C:\Users\Admin\.codex\secrets\maintainerr-ntfy-topic.txt`. Любой, кто знает ссылку, может читать тему — не публиковать; при необходимости сменить topic в настройках агента.
+- Транспорт: публичный `https://ntfy.sh`; topic (секрет) сменён 19.12.2026, потому что старый оказался в публичном GitHub. Актуальная тема — в `C:\Users\Admin\.codex\secrets\maintainerr-ntfy-topic.txt`; ссылка для подписки — `https://ntfy.sh/<значение из файла>` (открыть в браузере или добавить в приложение ntfy). Не публиковать ссылку.
 - `POST /api/notifications/test` с новым агентом вернул 201 `Success` (тестовое сообщение отправлено). Реальное удаление сейчас не запускалось; при появлении фильмов в коллекции Maintainerr уведомление приходит до обработки. API Maintainerr — через Basic Auth (`mediaadmin`).
 - Maintainerr по-прежнему доступен на http://192.168.1.111:6246 (Basic Auth из `nas-media-access.txt`).
 

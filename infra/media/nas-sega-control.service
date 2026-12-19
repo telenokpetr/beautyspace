@@ -1,0 +1,19 @@
+[Unit]
+Description=LAN control page for Sega RetroArch on the TV
+Wants=network-online.target
+After=network-online.target beautyspace-docker.service
+Requires=beautyspace-docker.service
+RequiresMountsFor=/Volume1/media-stack
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /Volume1/media-stack/scripts/sega-control.py
+Restart=on-failure
+RestartSec=3
+UMask=0027
+MemoryMax=64M
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=Check NAS free space and CPU/HDD temperatures and notify via ntfy
+Wants=network-online.target
+After=network-online.target beautyspace-docker.service
+RequiresMountsFor=/Volume1 /Volume1/media-stack
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /Volume1/media-stack/scripts/nas-healthcheck.py
+UMask=0027
+MemoryMax=64M
+TimeoutStartSec=60
+NoNewPrivileges=yes
+PrivateTmp=yes
