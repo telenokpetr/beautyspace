@@ -8,7 +8,18 @@
 
 # LAN router only. Public TLS is terminated by the Windows ingress Caddy
 # (memmirror-cms), which proxies the four BeautySpace hosts here over HTTP.
+(logging) {
+    log {
+        output file /logs/caddy-access.log {
+            roll_size 10MiB
+            roll_keep 10
+        }
+        format json
+    }
+}
+
 (public) {
+    import logging
     @admin path /admin /admin/* /api/admin/*
     redir @admin https://xn--e1ang.xn----7sbbavac4bevfuncq0u.xn--p1ai{uri} 302
     encode zstd gzip
@@ -48,6 +59,7 @@ http://xn--e1aganlgfct3kc.xn----7sbbavac4bevfuncq0u.xn--p1ai {
 
 # мое.елена-прекрасная.рф
 http://xn--e1ang.xn----7sbbavac4bevfuncq0u.xn--p1ai {
+    import logging
     encode zstd gzip
     redir / /admin 302
     reverse_proxy web:3000 {

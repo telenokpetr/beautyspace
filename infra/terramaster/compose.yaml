@@ -10,6 +10,9 @@ services:
       NODE_ENV: production
     volumes:
       - ${BEAUTYSPACE_ROOT:-/Volume1/beautyspace}/data/app:/app/apps/web/.data
+    logging:
+      driver: local
+      options: { max-size: '10m', max-file: '5' }
     healthcheck:
       test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/appearance').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
@@ -31,4 +34,7 @@ services:
       - ./Caddyfile.lan:/etc/caddy/Caddyfile:ro
       - ${BEAUTYSPACE_ROOT:-/Volume1/beautyspace}/data/caddy:/data
       - ${BEAUTYSPACE_ROOT:-/Volume1/beautyspace}/data/caddy-config:/config
-
+      - ${BEAUTYSPACE_ROOT:-/Volume1/beautyspace}/data/app/logs:/logs
+    logging:
+      driver: local
+      options: { max-size: '10m', max-file: '5' }
