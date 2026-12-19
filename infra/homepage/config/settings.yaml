@@ -1,0 +1,18 @@
+title: BeautySpace · Дом
+language: ru
+theme: dark
+color: slate
+headerStyle: clean
+layout:
+  BeautySpace:
+    style: row
+    columns: 4
+  Медиатека:
+    style: row
+    columns: 4
+  Фото:
+    style: row
+    columns: 2
+  Система:
+    style: row
+    columns: 2

@@ -1,0 +1,5 @@
+# Промпт концептуального натюрморта
+
+Режим — встроенный imagegen. Файл — apps/web/public/editorial/beauty-mood.png.
+
+Create an original photorealistic editorial beauty still life for a Russian women's beauty-club magazine website. Portrait 4:5 composition. A delicate single branch of dusty pink rose with natural imperfect petals, a clear unlabeled cut-glass perfume bottle with amber liquid and a simple metallic champagne cap, an open cream-colored blank journal and a folded soft plum silk ribbon on a warm travertine table. Intimate winter afternoon window light from the left, long soft shadows, subtle analog-film grain, exquisite true material textures, restrained refined premium magazine art direction, muted rose, warm cream, burgundy and champagne tones. Strong asymmetrical composition with objects placed lower right and beautiful negative space upper left. No people, no text, no typography, no logo, no branding, no watermarks, no identifiable commercial product. This is a conceptual mood photograph for a club, not a catalog product image.

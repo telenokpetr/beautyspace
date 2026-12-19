@@ -1,0 +1,26 @@
+name: nas-sega
+services:
+  sega:
+    image: nas-sega:ubuntu24.04
+    container_name: nas-sega
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [SYS_TTY_CONFIG]
+    devices:
+      - /dev/dri/card0:/dev/dri/card0
+      - /dev/dri/renderD128:/dev/dri/renderD128
+      - /dev/tty0:/dev/tty0
+      - /dev/tty2:/dev/tty2
+    device_cgroup_rules:
+      - 'c 13:* rwm'
+    volumes:
+      - /dev/input:/dev/input:ro
+      - /run/udev:/run/udev:ro
+      - /Volume1/media-stack/config/sega:/config
+      - /Volume1/public/Sega:/roms
+    command:
+      - sh
+      - -c
+      - mkdir -p /tmp/runtime-root; chmod 700 /tmp/runtime-root; openvt -c 2 -f -s -w -- retroarch -v --log-file /config/retroarch.log -c /config/retroarch.cfg --menu
+    mem_limit: 512m
+    cpus: 1.5

@@ -1,0 +1,34 @@
+name: beautyspace
+
+services:
+  web:
+    image: ${BEAUTYSPACE_IMAGE:?Set the verified application image tag or digest}
+    restart: unless-stopped
+    env_file:
+      - ${BEAUTYSPACE_ENV_FILE:-/Volume1/beautyspace/secrets/server.env}
+    environment:
+      NODE_ENV: production
+    volumes:
+      - ${BEAUTYSPACE_ROOT:-/Volume1/beautyspace}/data/app:/app/apps/web/.data
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/appearance').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+  caddy:
+    image: ${BEAUTYSPACE_CADDY_IMAGE:-caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7}
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    ports:
+      # TOS nasips owns host ports 80/443. Ingress must be arranged separately.
+      - '${BEAUTYSPACE_LAN_IP:-192.168.1.111}:18080:80'
+      - '${BEAUTYSPACE_LAN_IP:-192.168.1.111}:18443:443'
+    volumes:
+      - ./Caddyfile.lan:/etc/caddy/Caddyfile:ro
+      - ${BEAUTYSPACE_ROOT:-/Volume1/beautyspace}/data/caddy:/data
+      - ${BEAUTYSPACE_ROOT:-/Volume1/beautyspace}/data/caddy-config:/config
+

@@ -1,0 +1,53 @@
+@font-face { font-family: 'Cormorant Garamond'; src:url('/fonts/CormorantGaramond.ttf') format('truetype'); font-weight:300 700; font-display:swap; }
+:root { --editorial: 'Cormorant Garamond', Georgia, serif; }
+.nav .wordmark, .footer .wordmark { font-family:var(--editorial); font-size:clamp(28px,2.8vw,40px); letter-spacing:-.04em; font-weight:500; }
+.wordmark .brand-name { font-style:normal; }
+.nav .wordmark i, .footer .wordmark i { font-size:18px; vertical-align:middle; }
+.brand-caption { font-size:9px; letter-spacing:.12em; }
+.hero h1, .club-section h2, .journal h2, .invite h2, .journal-card h3, .event-page h1, .event-body h2, .landing-page h1, .modal h2, .product-card h2 { font-family:var(--editorial); font-weight:400; letter-spacing:-.035em; }
+.hero h1 { font-size:clamp(56px,6.6vw,94px); line-height:1; }
+.hero h1 em, .club-section h2 em, .journal h2 em, .invite h2 em { font-style:italic; }
+.hero-intro { max-width:32ch; }
+.hero-note { border-top:1px solid var(--line); padding-top:20px; max-width:330px; }
+.hero-note .little-star { font-size:30px; }
+.hero-art { position:relative; }
+.bottle-stage { border-radius:36% 36% 8px 8px; }
+.button { font-size:14px; padding-inline:24px; border-radius:10px; }
+.nav nav a { font-size:14px; }
+.club-section h2, .journal h2, .invite h2 { font-size:48px; line-height:1.1; }
+.journal-grid { grid-template-columns:1.5fr 1fr; gap:32px; }
+.journal-card:first-child { grid-row:span 2; }
+.journal-card:first-child .journal-art { height:520px; }
+.journal-art { border-radius:4px; }
+.journal-art img { object-fit:cover; }
+.journal-card:not(:first-child) .journal-art { height:180px; }
+.journal-card h3 { font-size:30px; }
+.event-page h1 { font-size:clamp(50px,7vw,88px); line-height:1.05; }
+.product-card h2, .event-body h2 { font-size:38px; }
+.modal h2 { font-size:40px; }
+@media (max-width:900px) {
+  .nav .wordmark { font-size:29px; }
+  .nav .wordmark i { display:none; }
+  .brand-caption { font-size:7px; letter-spacing:.08em; }
+  .nav { min-height:82px; }
+  .hero { padding-top:12px; }
+  .hero h1 { font-size:clamp(49px,13vw,74px); line-height:1.02; letter-spacing:-.035em; }
+  .hero h1 em { white-space:normal; }
+  .hero-intro { font-size:16px; }
+  .hero-note { display:none; }
+  .hero-actions { margin-top:24px; }
+  .hero-art { padding-top:0; }
+  .bottle-stage { height:350px; border-radius:42% 42% 8px 8px; }
+  .scent-card { padding-top:12px; }
+  .club-section h2, .journal h2, .invite h2 { font-size:40px; line-height:1.15; }
+  .journal-grid { grid-template-columns:minmax(0,1fr); gap:28px; }
+  .journal-card:first-child { grid-row:auto; }
+  .journal-card:first-child .journal-art { height:390px; }
+  .journal-card:not(:first-child) .journal-art { height:220px; }
+  .journal-card h3 { font-size:30px; }
+  .event-page h1, .landing-page h1 { font-size:clamp(45px,12vw,66px); overflow-wrap:normal; }
+  .event-body h2, .product-card h2 { font-size:34px; }
+  .event-art span { font-size:38px; }
+  .modal h2 { font-size:34px; }
+}
+@media (max-width:370px) { .nav .wordmark { font-size:25px; } .nav-account { padding-inline:0; } }

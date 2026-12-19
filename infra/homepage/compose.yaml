@@ -1,0 +1,22 @@
+name: homepage
+
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.10.0@sha256:4bc3722255a9265326a963ec0897fd4281a3431f7506e0b4f72dd51187f2242f
+    container_name: homepage
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Samara
+      HOMEPAGE_ALLOWED_HOSTS: '192.168.1.111:3001,localhost:3000,127.0.0.1:3000'
+      PUID: '1000'
+      PGID: '1000'
+    ports:
+      - '192.168.1.111:3001:3000'
+    volumes:
+      - /Volume1/homepage/config:/app/config
+      - /Volume1:/Volume1:ro
+    mem_limit: 384m
+    cpus: 0.5
+    logging:
+      driver: local
+      options: {max-size: 10m, max-file: '3'}

@@ -1,0 +1,22 @@
+name: dockhand
+
+services:
+  dockhand:
+    image: fnsys/dockhand:v1.0.61@sha256:c6ea8aaa6e07625af5eedc4ccabd69527ae7e76e13c6afe25e38c4819cd96f80
+    container_name: dockhand
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Samara
+      DATA_DIR: /Volume1/dockhand/data
+      PUID: '0'
+      PGID: '0'
+    ports:
+      - '192.168.1.111:3250:3000'
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /Volume1:/Volume1
+    mem_limit: 384m
+    cpus: 1.0
+    logging:
+      driver: local
+      options: {max-size: 10m, max-file: '3'}

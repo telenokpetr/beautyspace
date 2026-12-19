@@ -1,0 +1,19 @@
+[Unit]
+Description=Refresh personal IMDb movie list for Radarr
+Wants=network-online.target
+After=network-online.target beautyspace-docker.service
+RequiresMountsFor=/Volume1/media-stack /Volume1/media-data
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /Volume1/media-stack/scripts/update_catalog.py
+WorkingDirectory=/Volume1/media-stack
+UMask=0027
+Nice=10
+IOSchedulingClass=idle
+CPUQuota=50%
+MemoryMax=256M
+TimeoutStartSec=30min
+NoNewPrivileges=yes
+PrivateTmp=yes
+

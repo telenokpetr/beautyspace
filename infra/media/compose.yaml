@@ -1,0 +1,113 @@
+name: nas-media
+
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent@sha256:28815c59056685ecaa8a5daa56c632912093f834268f29763bb51c48600167fc
+    restart: unless-stopped
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Samara
+      UMASK: '002'
+      WEBUI_PORT: '8085'
+      TORRENTING_PORT: '6881'
+    ports:
+      - '${MEDIA_BIND_IP:-127.0.0.1}:8085:8085'
+    volumes:
+      - /Volume1/media-stack/config/qbittorrent:/config
+      - /Volume1/media-data:/data
+    mem_limit: 384m
+    cpus: 1.0
+    logging:
+      driver: local
+      options: {max-size: 10m, max-file: '3'}
+
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr@sha256:1aa1afd6c10534389d0659d61108d9a5a983dff0e7e03e39c93b53a64c2df0e0
+    restart: unless-stopped
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Samara
+      UMASK: '002'
+    ports:
+      - '${MEDIA_BIND_IP:-127.0.0.1}:9696:9696'
+    volumes:
+      - /Volume1/media-stack/config/prowlarr:/config
+    mem_limit: 384m
+    cpus: 0.75
+    logging:
+      driver: local
+      options: {max-size: 10m, max-file: '3'}
+
+  radarr:
+    image: lscr.io/linuxserver/radarr@sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994
+    restart: unless-stopped
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Europe/Samara
+      UMASK: '002'
+    ports:
+      - '${MEDIA_BIND_IP:-127.0.0.1}:7878:7878'
+    volumes:
+      - /Volume1/media-stack/config/radarr:/config
+      - /Volume1/media-data:/data
+    mem_limit: 512m
+    cpus: 1.0
+    logging:
+      driver: local
+      options: {max-size: 10m, max-file: '3'}
+
+  jellyfin:
+    image: jellyfin/jellyfin@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771
+    user: '1000:1000'
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Samara
+      JELLYFIN_PublishedServerUrl: http://192.168.1.111:8096
+    group_add:
+      - '${RENDER_GID:?Set the host render-device group}'
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    ports:
+      - '${JELLYFIN_BIND_IP:-127.0.0.1}:8096:8096'
+    volumes:
+      - /Volume1/media-stack/config/jellyfin:/config
+      - /Volume1/media-stack/cache/jellyfin:/cache
+      - /Volume1/media-data/movies:/media/movies:ro
+    mem_limit: 768m
+    cpus: 1.5
+    logging:
+      driver: local
+      options: {max-size: 10m, max-file: '3'}
+
+  maintainerr:
+    image: ghcr.io/maintainerr/maintainerr@sha256:89dc965ed21a531b30580219ba3b9903bcc201427f8abf2efc5ff2b2ffec4e2f
+    user: '1000:1000'
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Samara
+    volumes:
+      - /Volume1/media-stack/config/maintainerr:/opt/data
+    mem_limit: 512m
+    cpus: 0.75
+    logging:
+      driver: local
+      options: {max-size: 10m, max-file: '3'}
+
+  media-gateway:
+    image: caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+    restart: unless-stopped
+    depends_on:
+      - maintainerr
+    ports:
+      - '${MEDIA_BIND_IP:-127.0.0.1}:6246:6246'
+    volumes:
+      - /Volume1/media-stack/secrets/Caddyfile:/etc/caddy/Caddyfile:ro
+      - /Volume1/media-stack/catalog:/catalog:ro
+    mem_limit: 128m
+    cpus: 0.5
+    logging:
+      driver: local
+      options: {max-size: 10m, max-file: '3'}

@@ -1,0 +1,1 @@
+{"name":"beutyspace","private":true,"scripts":{"dev":"pnpm --filter @beutyspace/web dev","build":"pnpm --filter @beutyspace/web build","typecheck":"pnpm --filter @beutyspace/web typecheck"},"packageManager":"pnpm@11.25.0"}

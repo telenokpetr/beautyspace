@@ -1,0 +1,16 @@
+- resources:
+    label: NAS / Volume1
+    cpu: true
+    memory: true
+    disk: /Volume1
+    uptime: true
+    refresh: 60000
+- datetime:
+    text_size: xl
+    format:
+      dateStyle: long
+      timeStyle: short
+      hourCycle: h23
+- search:
+    provider: duckduckgo
+    target: _blank

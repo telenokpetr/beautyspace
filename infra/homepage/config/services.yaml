@@ -1,0 +1,54 @@
+- BeautySpace:
+    - Пространство:
+        href: https://xn--80ae6acdbhbidhe.xn----7sbbavac4bevfuncq0u.xn--p1ai
+        description: Сайт клуба «Елена Прекрасная»
+    - Витрина:
+        href: https://xn--80adsazqn.xn----7sbbavac4bevfuncq0u.xn--p1ai
+        description: Товары и подборки
+    - Мероприятия:
+        href: https://xn--e1aganlgfct3kc.xn----7sbbavac4bevfuncq0u.xn--p1ai
+        description: Встречи клуба
+    - Кабинет:
+        href: https://xn--e1ang.xn----7sbbavac4bevfuncq0u.xn--p1ai
+        description: Рабочее пространство Елены
+
+- Медиатека:
+    - Jellyfin:
+        href: http://192.168.1.111:8096
+        description: Фильмы и сериалы
+        icon: jellyfin.png
+    - Seerr:
+        href: http://192.168.1.111:5055
+        description: Заявки на фильмы
+        icon: seerr.png
+    - Radarr:
+        href: http://192.168.1.111:7878
+        description: Фильмы
+        icon: radarr.png
+    - Prowlarr:
+        href: http://192.168.1.111:9696
+        description: Индексаторы
+        icon: prowlarr.png
+    - qBittorrent:
+        href: http://192.168.1.111:8085
+        description: Загрузки (VueTorrent)
+        icon: qbittorrent.png
+    - Maintainerr:
+        href: http://192.168.1.111:6246
+        description: Правила хранения
+        icon: maintainerr.png
+
+- Фото:
+    - Immich:
+        href: http://192.168.1.111:2283
+        description: Фото и видео
+        icon: immich.png
+
+- Система:
+    - Dockhand:
+        href: http://192.168.1.111:3250
+        description: Docker-контейнеры
+        icon: dockhand.png
+    - TOS:
+        href: http://192.168.1.111:8181/tos/#/desktop
+        description: Панель TerraMaster

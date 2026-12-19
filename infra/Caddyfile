@@ -1,0 +1,41 @@
+# Public hosts redirect admin routes to the dedicated host.
+(public) {
+    @admin path /admin /admin/* /api/admin/*
+    redir @admin https://xn--e1ang.xn----7sbbavac4bevfuncq0u.xn--p1ai{uri} 302
+    encode zstd gzip
+}
+
+# пространство.елена-прекрасная.рф
+xn--80ae6acdbhbidhe.xn----7sbbavac4bevfuncq0u.xn--p1ai {
+    import public
+    reverse_proxy web:3000 {
+        header_up X-Real-IP {remote_host}
+    }
+}
+
+# витрина.елена-прекрасная.рф
+xn--80adsazqn.xn----7sbbavac4bevfuncq0u.xn--p1ai {
+    import public
+    rewrite / /showcase
+    reverse_proxy web:3000 {
+        header_up X-Real-IP {remote_host}
+    }
+}
+
+# мероприятия.елена-прекрасная.рф
+xn--e1aganlgfct3kc.xn----7sbbavac4bevfuncq0u.xn--p1ai {
+    import public
+    rewrite / /event
+    reverse_proxy web:3000 {
+        header_up X-Real-IP {remote_host}
+    }
+}
+
+# мое.елена-прекрасная.рф
+xn--e1ang.xn----7sbbavac4bevfuncq0u.xn--p1ai {
+    encode zstd gzip
+    redir / /admin 302
+    reverse_proxy web:3000 {
+        header_up X-Real-IP {remote_host}
+    }
+}

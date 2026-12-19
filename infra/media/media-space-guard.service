@@ -1,0 +1,13 @@
+[Unit]
+Description=Protect NAS free-space reserve for automatic movie downloads
+After=beautyspace-docker.service
+RequiresMountsFor=/Volume1/media-stack /Volume1/media-data
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /Volume1/media-stack/scripts/space_guard.py
+UMask=0077
+MemoryMax=64M
+TimeoutStartSec=90
+NoNewPrivileges=yes
+PrivateTmp=yes

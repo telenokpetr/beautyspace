@@ -1,0 +1,136 @@
+/* Touch layouts are the base. Wider layouts keep the editorial grid. */
+body { font-size: 16px; }
+button, input, select, textarea { touch-action: manipulation; }
+.button, .text-link, .nav-account, .modal-close, .stage-bottom button { min-height: 44px; }
+.text-link { display: inline-flex; align-items: center; padding-block: 10px; }
+.swatches { gap: 2px; }
+.swatches button { width: 44px; height: 44px; background-clip: content-box; padding: 13px; }
+.swatches .selected { outline: none; box-shadow: inset 0 0 0 1px var(--wine); }
+.hero-intro, .page-intro { font-size: 16px; }
+.club-section > div > p, .event-body p, .product-card > p { font-size: 15px; line-height: 1.8; }
+.modal input, .modal textarea, .modal select, .admin-input, .login-card input { font-size: 16px; min-height: 48px; }
+.modal label, .login-card label { font-size: 14px; }
+.modal p, .login-card p { font-size: 15px; }
+.club-film button { min-width: 88px; min-height: 44px; font-size: 13px; }
+.event-body small, .scent-card p, .prototype-note, .footer small { font-size: 12px; line-height: 1.7; }
+.crm-tabs button, .admin-sidebar button, .sidebar-link, td select { min-height: 44px; }
+button:focus-visible, a:focus-visible { outline-color: var(--wine); }
+
+@media (max-width: 900px) {
+  .shell { width: calc(100% - 40px); }
+  body:has(.nav) { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .nav { position: sticky; top: 0; z-index: 20; height: auto; min-height: 80px; padding-block: 16px; flex-wrap: nowrap; background: var(--paper); }
+  .nav nav { position: fixed; inset: auto 0 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); box-shadow: 0 -8px 30px #00000012; }
+  .nav nav a { min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 13px; border-radius: 12px; }
+  .nav nav a.active { background: color-mix(in srgb, var(--wine) 13%, transparent); color: var(--wine); }
+  .nav nav .active::after { display: none; }
+  .nav nav sup { display: none; }
+  .nav-account { font-size: 14px; gap: 10px; padding-inline: 8px; }
+  .brand-caption { font-size: 8px; letter-spacing: .06em; }
+  .announcement { height: auto; min-height: 32px; padding: 7px 20px; font-size: 10px; letter-spacing: .04em; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 18px; }
+  .hero-copy { padding-top: 12px; }
+  .hero h1 { font-size: clamp(29px, 7.6vw, 52px); letter-spacing: -.055em; margin: 20px 0; line-height: 1.25; }
+  .hero h1 em { white-space: normal; }
+  .eyebrow, .club-section .eyebrow, .section-title .eyebrow { font-size: 11px; line-height: 1.6; letter-spacing: .09em; }
+  .hero-intro { font-size: 16px; line-height: 1.8; }
+  .hero-intro .desktop-break { display: none; }
+  .hero-actions { display: grid; gap: 8px; margin-top: 24px; }
+  .hero-actions .button { width: 100%; min-height: 54px; justify-content: space-between; font-size: 15px; padding-inline: 22px; border-radius: 12px; }
+  .hero-actions .text-link { justify-self: center; font-size: 14px; }
+  .hero-note { margin-top: 20px; }
+  .hero-note p { font-size: 13px; }
+  .hero-pagination { display: none; }
+  .bottle-stage, .landing-page .bottle-stage { height: clamp(340px, 105vw, 480px); border-radius: 24px; }
+  .bottle-canvas { touch-action: pan-y; }
+  .stage-bottom { padding-inline: 14px; }
+  .stage-bottom button { min-width: 44px; }
+  .scent-card { gap: 8px; padding-block: 18px; }
+  .scent-card h2 { font-size: 25px; }
+  .art-kicker { font-size: 10px; }
+  .values-strip { display: none; }
+  .club-section { grid-template-columns: minmax(0, 1fr); padding-block: 48px; gap: 30px; }
+  .club-film { width: min(100%, 360px); max-width: 100%; margin-inline: auto; }
+  .club-section > div > p { max-width: none; font-size: 16px; }
+  .club-section .text-link { font-size: 14px; }
+  .club-section h2, .journal h2, .invite h2 { font-size: clamp(26px, 6.6vw, 40px); letter-spacing: -.04em; line-height: 1.3; }
+  .journal-grid, .event-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .journal-art { height: 230px; border-radius: 18px; }
+  .journal-art > span { font-size: clamp(28px, 7vw, 46px); }
+  .journal-card h3 { font-size: 22px; max-width: calc(100% - 34px); }
+  .journal-card .eyebrow, .event-body .eyebrow { font-size: 10px; }
+  .invite { display: grid; gap: 22px; }
+  .invite .button { width: 100%; margin: 0; justify-content: space-between; }
+  .invite > .little-star { display: none; }
+  .footer { gap: 16px; padding-block: 28px; }
+  .footer > div { width: 100%; display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; }
+  .footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+  .footer p { font-size: 14px; }
+  .modal-backdrop { padding: 12px; align-items: end; }
+  .modal { width: 100%; max-height: calc(100dvh - 24px); padding: 42px 24px calc(24px + env(safe-area-inset-bottom)); border-radius: 24px 24px 14px 14px; }
+  .modal h2 { font-size: clamp(24px, 6vw, 32px); line-height: 1.3; }
+  .modal-close { top: 8px; right: 10px; width: 44px; }
+  .modal form .button { width: 100%; font-size: 15px; min-height: 52px; }
+  .event-page, .landing-page { padding-block: 32px; }
+  .event-page h1, .landing-page h1 { font-size: clamp(27px, 6.7vw, 46px); letter-spacing: -.05em; line-height: 1.3; overflow-wrap: anywhere; }
+  .event-art { height: 220px; }
+  .event-art span { font-size: clamp(30px, 8vw, 50px); }
+  .event-card { border-radius: 20px; overflow: hidden; }
+  .event-body { padding: 24px; }
+  .event-body h2, .product-card h2 { font-size: 27px; }
+  .event-body .button { width: 100%; min-height: 52px; font-size: 15px; justify-content: space-between; }
+  .crm-tabs { gap: 8px; }
+  .crm-tabs button { font-size: 14px; padding: 10px 14px; border-radius: 10px; }
+  .landing-page { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .admin-layout { display: block; }
+  .admin-sidebar { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 16px; overflow: visible; }
+  .admin-sidebar .wordmark { grid-column: 1 / -1; margin: 0 0 12px; font-size: 22px; }
+  .admin-sidebar button, .sidebar-link { min-width: 0; font-size: 13px; padding: 10px 8px; text-align: center; justify-content: center; }
+  .sidebar-heading, .admin-sidebar .back-site { display: none; }
+  .admin-main { padding: 24px 16px; }
+  .admin-title { flex-direction: column; align-items: stretch; }
+  .admin-title h1 { font-size: 27px; overflow-wrap: anywhere; line-height: 1.3; }
+  .admin-title p, .demo-banner, .admin-top p { font-size: 13px; }
+  .admin-title .button { font-size: 14px; min-height: 48px; }
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .stat > span, .stat small, .plan-row p { font-size: 12px; }
+  .stat strong { font-size: 28px; }
+  .overview-columns, .content-grid { grid-template-columns: minmax(0,1fr); }
+  .content-card p { font-size: 15px; line-height: 1.7; }
+  .quick-links a, .quick-links button { font-size: 14px; min-height: 48px; }
+  .plan-row { flex-wrap: wrap; }
+  .plan-row h3 { font-size: 14px; }
+  .badge, .plan-row .badge { font-size: 11px; }
+  .crm-tools { flex-direction: column; align-items: stretch; }
+  .crm-tools input { max-width: none; }
+  .table-wrap { background: transparent; border: 0; }
+  .table-wrap table, .table-wrap tbody { display: block; width: 100%; white-space: normal; }
+  .table-wrap thead { display: none; }
+  .table-wrap tr { display: block; padding: 16px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .table-wrap td { display: grid; gap: 6px; border: 0; padding: 8px 0; font-size: 15px; overflow-wrap: anywhere; }
+  .table-wrap td::before { content: attr(data-label); color: var(--muted); font-size: 12px; }
+  .table-wrap td small { font-size: 14px; }
+  .table-wrap select { width: 100%; font-size: 16px; min-height: 48px; padding-inline: 12px; }
+  .theme-grid { grid-template-columns: minmax(0,1fr); }
+  .theme-description h3 { font-size: 22px; }
+  .theme-description p, .appearance-info p, .appearance-info small, .decoration-option p { font-size: 14px; }
+  .setting-heading { flex-wrap: wrap; }
+  .setting-heading > span { font-size: 10px; }
+  .appearance-save p, .appearance-save strong { font-size: 14px; }
+  .appearance-save .button { min-height: 52px; font-size: 15px; }
+  .login-card { padding: 28px 24px; }
+  .login-card h1 { font-size: clamp(25px, 7vw, 34px); overflow-wrap: anywhere; }
+}
+
+/* Seasonal light stays behind content and never receives touch events. */
+.winter-glow { position: fixed; inset: 0; background: radial-gradient(ellipse at 0% 12%, color-mix(in srgb,var(--gold) 9%,transparent),transparent 40%), radial-gradient(ellipse at 100% 35%,color-mix(in srgb,var(--wine) 8%,transparent),transparent 42%); }
+.holiday-garland { top: -20px; height: 32px; border-bottom-color: color-mix(in srgb,var(--gold) 45%,transparent); }
+.holiday-garland i { top: 27px; width: 4px; height: 8px; background: #ffe8ba; box-shadow: 0 0 5px #fff3da, 0 0 15px 3px #edc58e80, 0 0 32px 8px #dca87b26; animation: winter-lights 5s ease-in-out infinite alternate; }
+.snowfall { opacity: 1; }
+.snowfall span { font-family: 'Segoe UI Symbol',sans-serif; color: color-mix(in srgb,var(--ink) 70%,var(--gold)); text-shadow: 0 0 5px color-mix(in srgb,var(--gold) 65%,transparent),0 0 14px color-mix(in srgb,var(--gold) 25%,transparent); animation-name: winter-snow; }
+.snowfall .snow-far { color: color-mix(in srgb,var(--ink) 38%,transparent); text-shadow: 0 0 5px color-mix(in srgb,var(--gold) 30%,transparent); }
+.pine { opacity: .65; filter: drop-shadow(0 0 9px color-mix(in srgb,var(--gold) 12%,transparent)); }
+@keyframes winter-lights { from { opacity: .55; } to { opacity: 1; } }
+@keyframes winter-snow { 0% { transform: translate3d(-18px,-30px,0) rotate(0); opacity: 0; } 12% { opacity: .55; } 48% { transform: translate3d(20px,48dvh,0) rotate(80deg); opacity: .4; } 88% { opacity: .3; } 100% { transform: translate3d(-8px,105dvh,0) rotate(160deg); opacity: 0; } }
+@media (max-width:900px) { .snowfall span:nth-child(n+11) { display:none; } .pine { top: 125px; width: 110px; height: 110px; opacity: .45; } }
+@media (prefers-reduced-motion:reduce) { .snowfall { display:none; } .holiday-garland i { animation:none; opacity:.8; } }

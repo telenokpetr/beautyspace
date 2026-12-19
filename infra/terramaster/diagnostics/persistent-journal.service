@@ -1,0 +1,16 @@
+[Unit]
+Description=Persistent NAS journal on data volume
+After=tnas-mntdata.service systemd-journald.service systemd-journal-flush.service
+RequiresMountsFor=/Volume1/system-diagnostics
+Requires=systemd-journald.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/persistent-journal.sh start
+ExecStop=/usr/local/sbin/persistent-journal.sh stop
+TimeoutStartSec=60
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

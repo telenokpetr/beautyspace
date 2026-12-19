@@ -1,0 +1,10 @@
+[Unit]
+Description=Check automatic-download free-space reserve every five minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+Unit=media-space-guard.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,27 @@
+[Unit]
+Description=BeautySpace Docker Engine (manual upstream installation)
+Wants=network-online.target
+After=network-online.target tnas-mntdata.service
+RequiresMountsFor=/Volume1/beautyspace/runtime
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=notify
+Environment=PATH=/Volume1/beautyspace/runtime/docker-29.10.2:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStartPre=/usr/sbin/modprobe veth
+ExecStart=/Volume1/beautyspace/runtime/docker-29.10.2/dockerd --config-file=/Volume1/beautyspace/runtime/daemon.json
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=90
+TimeoutStopSec=120
+Delegate=yes
+KillMode=process
+TasksMax=infinity
+LimitNOFILE=infinity
+LimitNPROC=infinity
+LimitCORE=infinity
+
+[Install]
+WantedBy=multi-user.target
+

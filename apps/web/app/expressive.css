@@ -1,0 +1,117 @@
+:root {
+  --club-arch: 46% 46% 14px 14px;
+  --club-card: 22px;
+  --club-control: 14px;
+  --club-outline: color-mix(in srgb, var(--ink) 32%, var(--paper));
+  --club-tint: color-mix(in srgb, var(--wine) 12%, var(--surface));
+}
+.choice-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding-inline: 14px;
+  border: 1px solid var(--club-outline);
+  border-radius: 100px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+  transition: background-color 140ms, border-radius 140ms;
+}
+@media (hover: hover) {
+  .choice-chip:hover { background: var(--surface); border-color: var(--wine); }
+}
+.choice-chip[aria-pressed='true'] {
+  border-color: var(--wine);
+  border-radius: var(--club-control);
+  background: var(--wine);
+  color: var(--color-primary-content);
+}
+.choice-chip:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.choice-chip::before { content: ''; flex: none; width: 10px; height: 10px; border: 1px solid currentColor; border-radius: 50%; }
+.choice-chip[aria-pressed='true']::before {
+  width: 10px;
+  height: 6px;
+  margin-bottom: 3px;
+  border-width: 0 0 2px 2px;
+  border-radius: 0;
+  transform: rotate(-45deg);
+}
+
+@media screen {
+  :is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--wine);
+    outline-offset: 3px;
+  }
+  .button, .hero-actions .button, .design-actions button {
+    min-height: 48px;
+    border-radius: var(--club-control);
+  }
+  .button.primary, .hero-actions .button.primary, .design-actions button.primary {
+    border-radius: 100px;
+  }
+  .hero-actions .button { min-height: 54px; }
+  .button:disabled, .design-actions button:disabled { opacity: .58; cursor: default; }
+  .nav nav { gap: 4px; }
+  .nav nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding-inline: clamp(8px, 1.5vw, 22px);
+    border-radius: 100px;
+  }
+  .nav nav a[aria-current] {
+    background: var(--club-tint);
+    color: var(--wine);
+    border-radius: var(--club-control);
+    box-shadow: inset 0 -2px var(--wine);
+  }
+  .hero .bottle-stage, .landing-page .bottle-stage,
+  .event-card .event-art, .journal-card:first-child .journal-art {
+    border-radius: var(--club-arch);
+  }
+  .journal-art, .event-card, .content-preview { border-radius: var(--club-control); }
+  .event-card { background: var(--surface); overflow: hidden; }
+  .event-card .event-art { margin: 12px 12px 0; }
+  .event-art span { font-family: var(--editorial); }
+  .journal-card:focus-visible { border-radius: var(--club-control); }
+  .login-card, .modal, .admin-panel, .stat, .content-card,
+  .theme-option, .decoration-option { border-radius: var(--club-card); }
+  .login-card h1, .admin-title h1, .design-toolbar h1 {
+    font: 500 clamp(36px, 4vw, 60px)/1.08 var(--editorial);
+    letter-spacing: -.025em;
+  }
+  .modal :is(input, select, textarea), .login-card input, .admin-input,
+  .table-wrap select, .design-fields :is(input, select, textarea) {
+    border: 1px solid var(--club-outline);
+    border-radius: var(--club-control);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .crm-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .admin-sidebar button, .admin-sidebar .sidebar-link {
+    min-height: 48px;
+    border-radius: var(--club-control);
+  }
+  .admin-sidebar button[aria-pressed='true'], .admin-sidebar [aria-current='page'] {
+    background: var(--club-tint);
+    color: var(--ink);
+    box-shadow: inset 3px 0 var(--wine);
+  }
+  .decoration-option.chosen { background: var(--club-tint); }
+  .theme-option .theme-mini { border-radius: 17px 17px 8px 8px; }
+}
+@media screen and (max-width: 900px) {
+  .nav nav { gap: 2px; }
+  .nav nav a { padding-inline: 2px; }
+  .modal { border-radius: 24px 24px 14px 14px; }
+  .admin-sidebar button { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice-chip, .theme-option, .journal-art { transition: none; }
+  .theme-option:hover, .journal-card:hover .journal-art { transform: none; }
+}

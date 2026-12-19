@@ -1,0 +1,58 @@
+{
+	auto_https off
+    servers {
+        trusted_proxies static 192.168.1.136
+        trusted_proxies_strict
+    }
+}
+
+# LAN router only. Public TLS is terminated by the Windows ingress Caddy
+# (memmirror-cms), which proxies the four BeautySpace hosts here over HTTP.
+(public) {
+    @admin path /admin /admin/* /api/admin/*
+    redir @admin https://xn--e1ang.xn----7sbbavac4bevfuncq0u.xn--p1ai{uri} 302
+    encode zstd gzip
+}
+
+# пространство.елена-прекрасная.рф
+http://xn--80ae6acdbhbidhe.xn----7sbbavac4bevfuncq0u.xn--p1ai {
+    import public
+    reverse_proxy web:3000 {
+        header_up X-Real-IP {client_ip}
+        header_up X-Forwarded-Proto https
+        header_up X-Forwarded-Host {host}
+    }
+}
+
+# витрина.елена-прекрасная.рф
+http://xn--80adsazqn.xn----7sbbavac4bevfuncq0u.xn--p1ai {
+    import public
+    rewrite / /showcase
+    reverse_proxy web:3000 {
+        header_up X-Real-IP {client_ip}
+        header_up X-Forwarded-Proto https
+        header_up X-Forwarded-Host {host}
+    }
+}
+
+# мероприятия.елена-прекрасная.рф
+http://xn--e1aganlgfct3kc.xn----7sbbavac4bevfuncq0u.xn--p1ai {
+    import public
+    rewrite / /event
+    reverse_proxy web:3000 {
+        header_up X-Real-IP {client_ip}
+        header_up X-Forwarded-Proto https
+        header_up X-Forwarded-Host {host}
+    }
+}
+
+# мое.елена-прекрасная.рф
+http://xn--e1ang.xn----7sbbavac4bevfuncq0u.xn--p1ai {
+    encode zstd gzip
+    redir / /admin 302
+    reverse_proxy web:3000 {
+        header_up X-Real-IP {client_ip}
+        header_up X-Forwarded-Proto https
+        header_up X-Forwarded-Host {host}
+    }
+}

@@ -1,0 +1,102 @@
+storage:
+  type: sqlite
+  path: /data/gatus.db
+  maximum-number-of-results: 200
+  maximum-number-of-events: 20
+
+web:
+  port: 8080
+
+endpoints:
+  - name: Пространство
+    group: BeautySpace
+    url: http://192.168.1.111:18080/
+    headers:
+      Host: xn--80ae6acdbhbidhe.xn----7sbbavac4bevfuncq0u.xn--p1ai
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5000"
+  - name: Витрина
+    group: BeautySpace
+    url: http://192.168.1.111:18080/
+    headers:
+      Host: xn--80adsazqn.xn----7sbbavac4bevfuncq0u.xn--p1ai
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5000"
+  - name: Мероприятия
+    group: BeautySpace
+    url: http://192.168.1.111:18080/
+    headers:
+      Host: xn--e1aganlgfct3kc.xn----7sbbavac4bevfuncq0u.xn--p1ai
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5000"
+  - name: Кабинет
+    group: BeautySpace
+    url: http://192.168.1.111:18080/admin
+    headers:
+      Host: xn--e1ang.xn----7sbbavac4bevfuncq0u.xn--p1ai
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5000"
+
+  - name: Jellyfin
+    group: Медиатека
+    url: http://192.168.1.111:8096/health
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"
+  - name: Seerr
+    group: Медиатека
+    url: http://192.168.1.111:5055/api/v1/settings/public
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"
+  - name: Radarr
+    group: Медиатека
+    url: http://192.168.1.111:7878/ping
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"
+  - name: Prowlarr
+    group: Медиатека
+    url: http://192.168.1.111:9696/ping
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"
+  - name: qBittorrent / VueTorrent
+    group: Медиатека
+    url: http://192.168.1.111:8085/
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"
+  - name: Maintainerr
+    group: Медиатека
+    url: http://192.168.1.111:6246/
+    interval: 2m
+    conditions:
+      - "[STATUS] == 401"
+
+  - name: Immich
+    group: Приложения
+    url: http://192.168.1.111:2283/api/server/ping
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"
+  - name: Dockhand
+    group: Приложения
+    url: http://192.168.1.111:3250/api/health
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"
+  - name: Homepage
+    group: Приложения
+    url: http://192.168.1.111:3001/
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"

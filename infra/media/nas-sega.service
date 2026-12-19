@@ -1,0 +1,19 @@
+[Unit]
+Description=BeautySpace RetroArch Sega console on HDMI
+Wants=network-online.target
+After=network-online.target beautyspace-docker.service
+Requires=beautyspace-docker.service
+RequiresMountsFor=/Volume1/media-stack /Volume1/public/Sega
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/Volume1/media-stack
+ExecStart=/usr/local/bin/docker compose -f /Volume1/media-stack/sega-compose.yaml up -d
+ExecStop=/usr/local/bin/docker compose -f /Volume1/media-stack/sega-compose.yaml stop
+TimeoutStartSec=120
+TimeoutStopSec=90
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
